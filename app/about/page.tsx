@@ -20,7 +20,7 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "About Us",
   description:
-    "Meet Mohammed Murad Khan, founder of Khan Tours Nawabshah. Safe, family-friendly & group tours from Nawabshah, Sindh to Hunza, Skardu, Swat & Kashmir.",
+    "Meet Mohammed Murad Khan of Khan Tours Nawabshah. Safe family & group tours from Nawabshah, Sindh to Hunza, Skardu, Swat & Kashmir.",
   path: "/about/",
   keywords: [
     "About Khan Tours Nawabshah",

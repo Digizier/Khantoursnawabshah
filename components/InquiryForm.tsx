@@ -280,7 +280,7 @@ export default function InquiryForm({
             id="inquiry-email"
             name="email"
             type="email"
-            placeholder="yourname@gmail.com"
+            placeholder="Enter your email address (optional)"
             value={formData.email}
             onChange={(e) =>
               setFormData({ ...formData, email: e.target.value })

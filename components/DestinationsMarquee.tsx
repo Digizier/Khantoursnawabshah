@@ -106,7 +106,6 @@ export default function DestinationsMarquee() {
           }
         }}
         className="flex gap-3 sm:gap-5 px-3 overflow-x-auto no-scrollbar cursor-grab active:cursor-grabbing touch-pan-x"
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {duplicated.map((dest, idx) => {
           const isClone = idx >= DESTINATIONS.length;
@@ -158,7 +157,7 @@ export default function DestinationsMarquee() {
                 {dest.tagline}
               </p>
               <div className="mt-1 sm:mt-2 flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-gold-400 group-hover:translate-x-1 transition-transform">
-                <span>Explore</span>
+                <span>Explore {dest.name}</span>
                 <ArrowRight className="w-3 h-3" />
               </div>
             </div>

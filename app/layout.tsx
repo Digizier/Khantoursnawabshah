@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Khan Tours Nawabshah",
   },
   description:
-    "Trusted tour operator and travel agency in Nawabshah, Shaheed Benazirabad, Sindh. Family, group & honeymoon tours to Hunza, Skardu, Kashmir, Swat & Naran plus Coaster & car rentals.",
+    "Khan Tours Nawabshah: Family, group & honeymoon tours from Nawabshah, Sindh to Hunza, Skardu, Kashmir, Swat & Naran plus Coaster & car rentals.",
   keywords: [
     "Khan Tours Nawabshah",
     "Travel agency in Nawabshah",

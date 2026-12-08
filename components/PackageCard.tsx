@@ -82,19 +82,21 @@ export default function PackageCard({ tour }: PackageCardProps) {
         <div className="pt-3 border-t border-gray-100 flex items-center gap-2.5">
           <Link
             href={`/packages/${tour.slug}`}
+            aria-label={`View ${tour.title} details`}
             className="flex-1 py-2.5 px-3 text-xs sm:text-sm font-bold text-center text-forest-900 bg-forest-50 hover:bg-forest-100 rounded-xl transition-colors flex items-center justify-center gap-1 border border-forest-100"
           >
-            <span>Details</span>
+            <span>View Package</span>
             <ChevronRight className="w-4 h-4" />
           </Link>
           <a
             href={waLink}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`Book ${tour.title} on WhatsApp`}
             className="flex-1 py-2.5 px-3 text-xs sm:text-sm font-bold text-center text-white bg-[#25D366] hover:bg-[#20ba5a] rounded-xl transition-colors shadow-sm flex items-center justify-center gap-1.5 border border-green-300/30"
           >
             <MessageCircle className="w-4 h-4 fill-current" />
-            <span>WhatsApp</span>
+            <span>Book WhatsApp</span>
           </a>
         </div>
       </div>

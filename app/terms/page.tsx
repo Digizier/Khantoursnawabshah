@@ -2,6 +2,7 @@ import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck, ChevronRight } from "lucide-react";
+import ProtectedEmail from "@/components/ProtectedEmail";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -77,7 +78,7 @@ export default function TermsPage() {
               <br />
               <strong>Helpline:</strong> 0300-8900025 / 0333-8900026
               <br />
-              <strong>Email:</strong> khantoursnawabshah@gmail.com
+              <strong>Email:</strong> <ProtectedEmail className="text-forest-800 font-semibold hover:underline" />
             </p>
           </section>
         </div>

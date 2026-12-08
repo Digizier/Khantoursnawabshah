@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import InquiryForm from "@/components/InquiryForm";
+import ProtectedEmail from "@/components/ProtectedEmail";
 import { generateWhatsAppLink, DISPLAY_WHATSAPP, CALL_NUMBERS } from "@/lib/whatsapp";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
@@ -88,9 +89,9 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                Khan Tours Nawabshah is conveniently located in Nawabshah. We serve travelers across Shaheed Benazirabad, Sukkur, Hyderabad, and throughout Sindh.
-              </p>
+              <address className="not-italic text-xs sm:text-sm text-gray-600 leading-relaxed">
+                <strong>Khan Tours Nawabshah</strong> — Nawabshah, Shaheed Benazirabad, Sindh, Pakistan. Serving travelers across Nawabshah, Sakrand, Sanghar, Sukkur, Hyderabad, and all of Sindh.
+              </address>
 
               <div className="pt-2">
                 <a
@@ -100,7 +101,7 @@ export default function ContactPage() {
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-forest-50 hover:bg-forest-100 text-forest-800 text-xs font-bold transition-colors"
                 >
                   <MapPin className="w-4 h-4 text-forest-700" />
-                  <span>Open in Google Maps</span>
+                  <span>Khan Tours Nawabshah on Google Maps</span>
                   <ExternalLink className="w-3 h-3 text-gray-400" />
                 </a>
               </div>
@@ -127,7 +128,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     className="px-3 py-1 rounded-full bg-green-600 hover:bg-green-700 text-white font-bold text-xs"
                   >
-                    Chat
+                    WhatsApp Chat
                   </a>
                 </div>
 
@@ -135,15 +136,15 @@ export default function ContactPage() {
                   <div className="flex items-center gap-2.5">
                     <Phone className="w-4 h-4 text-forest-700" />
                     <div>
-                      <div className="font-bold text-gray-900">0300-8900025</div>
-                      <div className="text-[10px] text-gray-500">Helpline 1</div>
+                      <div className="font-bold text-gray-900">+92 300 8900025</div>
+                      <div className="text-[10px] text-gray-500">Helpline 1 (0300-8900025)</div>
                     </div>
                   </div>
                   <a
                     href="tel:+923008900025"
                     className="px-3 py-1 rounded-full bg-forest-900 hover:bg-forest-800 text-white font-bold text-xs"
                   >
-                    Call
+                    Call Helpline 1
                   </a>
                 </div>
 
@@ -151,27 +152,22 @@ export default function ContactPage() {
                   <div className="flex items-center gap-2.5">
                     <Phone className="w-4 h-4 text-forest-700" />
                     <div>
-                      <div className="font-bold text-gray-900">0333-8900026</div>
-                      <div className="text-[10px] text-gray-500">Helpline 2</div>
+                      <div className="font-bold text-gray-900">+92 333 8900026</div>
+                      <div className="text-[10px] text-gray-500">Helpline 2 (0333-8900026)</div>
                     </div>
                   </div>
                   <a
                     href="tel:+923338900026"
                     className="px-3 py-1 rounded-full bg-forest-900 hover:bg-forest-800 text-white font-bold text-xs"
                   >
-                    Call
+                    Call Helpline 2
                   </a>
                 </div>
 
                 <div className="flex items-center gap-2.5 p-3 rounded-xl bg-ivory-50 border border-gray-200/70">
                   <Mail className="w-4 h-4 text-forest-700 flex-shrink-0" />
                   <div>
-                    <a
-                      href="mailto:khantoursnawabshah@gmail.com"
-                      className="font-bold text-gray-900 hover:text-forest-700 text-xs break-all"
-                    >
-                      khantoursnawabshah@gmail.com
-                    </a>
+                    <ProtectedEmail className="font-bold text-gray-900 hover:text-forest-700 text-xs break-all" />
                     <div className="text-[10px] text-gray-500">Official Email</div>
                   </div>
                 </div>

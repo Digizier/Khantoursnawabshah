@@ -96,7 +96,6 @@ export default function ReviewsMarquee({ reviews }: { reviews: Review[] }) {
           }
         }}
         className="flex gap-4 sm:gap-5 px-4 overflow-x-auto no-scrollbar cursor-grab active:cursor-grabbing touch-pan-x"
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {duplicated.map((rev, idx) => (
           <div

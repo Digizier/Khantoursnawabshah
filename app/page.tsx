@@ -115,7 +115,7 @@ export default function HomePage() {
               href="/destinations"
               className="mt-2.5 sm:mt-0 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-forest-800 hover:text-gold-600 transition-colors"
             >
-              <span>View All Valleys</span>
+              <span>View All Northern Valleys</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -509,7 +509,7 @@ export default function HomePage() {
                 <Star className="w-3.5 h-3.5 fill-current" />
                 <Star className="w-3.5 h-3.5 fill-current" />
               </div>
-              <span className="text-white text-xs sm:text-sm">Post Review on Google</span>
+              <span className="text-white text-xs sm:text-sm">Post Khan Tours Review on Google</span>
               <ExternalLink className="w-3.5 h-3.5 text-gray-400" />
             </a>
           </div>

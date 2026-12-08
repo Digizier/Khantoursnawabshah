@@ -123,7 +123,6 @@ export default function TrustBenefitsMarquee() {
           }
         }}
         className="flex gap-4 sm:gap-6 px-4 overflow-x-auto no-scrollbar cursor-grab active:cursor-grabbing touch-pan-x"
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {duplicated.map((item, idx) => {
           const Icon = item.icon;

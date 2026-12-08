@@ -69,6 +69,8 @@ export default function HeroSlider() {
                 alt={slide.headline}
                 fill
                 priority={index === 0}
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "low"}
                 sizes="100vw"
                 className="object-cover object-center transform scale-105 transition-transform duration-10000"
               />

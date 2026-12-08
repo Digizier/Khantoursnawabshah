@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     absoluteTitle: `${tour.title} | ${suffix}`,
     description: truncateMeta(
       `${tour.duration} ${tour.categoryLabel} from Nawabshah: ${tour.summary}`,
-      155
+      142
     ),
     path: `/packages/${tour.slug}/`,
     keywords: [

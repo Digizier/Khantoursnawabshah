@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { DISPLAY_WHATSAPP } from "@/lib/whatsapp";
 import SocialIcons from "@/components/SocialIcons";
+import ProtectedEmail from "@/components/ProtectedEmail";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -192,10 +193,10 @@ export default function Footer() {
             <h3 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider mb-2.5 sm:mb-3.5 border-l-2 border-gold-400 pl-2">
               Contact Us
             </h3>
-            <div className="space-y-1.5 sm:space-y-2 text-xs">
+            <address className="not-italic space-y-1.5 sm:space-y-2 text-xs">
               <div className="flex items-start gap-2 text-gray-400">
                 <MapPin className="w-3.5 h-3.5 text-gold-400 flex-shrink-0 mt-0.5" />
-                <span>Nawabshah (Shaheed Benazirabad), Sindh, Pakistan</span>
+                <span>Nawabshah, Shaheed Benazirabad, Sindh, Pakistan</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-gold-400 flex-shrink-0" />
@@ -203,7 +204,7 @@ export default function Footer() {
                   href="tel:+923002870384"
                   className="text-gray-300 hover:text-gold-300 transition-colors font-medium"
                 >
-                  {DISPLAY_WHATSAPP} (WhatsApp)
+                  +92 300 2870384 ({DISPLAY_WHATSAPP})
                 </a>
               </div>
               <div className="flex items-center gap-2">
@@ -217,14 +218,9 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-gold-400 flex-shrink-0" />
-                <a
-                  href="mailto:khantoursnawabshah@gmail.com"
-                  className="text-gray-300 hover:text-gold-300 transition-colors break-all"
-                >
-                  khantoursnawabshah@gmail.com
-                </a>
+                <ProtectedEmail className="text-gray-300 hover:text-gold-300 transition-colors break-all" />
               </div>
-            </div>
+            </address>
 
             {/* Google Reviews Badge */}
             <div className="pt-1">
@@ -241,7 +237,7 @@ export default function Footer() {
                   <Star className="w-3 h-3 fill-current" />
                   <Star className="w-3 h-3 fill-current" />
                 </div>
-                <span className="font-semibold text-white text-[11px]">Google Reviews</span>
+                <span className="font-semibold text-white text-[11px]">Khan Tours Google Reviews</span>
                 <ExternalLink className="w-3 h-3 text-gray-400" />
               </a>
             </div>

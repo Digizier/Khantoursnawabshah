@@ -10,7 +10,7 @@ import { buildBreadcrumbJsonLd, buildPageMetadata, type FaqItem } from "@/lib/se
 export const metadata: Metadata = buildPageMetadata({
   title: "Tour Packages from Nawabshah",
   description:
-    "Browse Northern Pakistan tour packages from Nawabshah, Sindh: Hunza, Skardu, Neelum Valley Kashmir, Naran Kaghan & Swat for families, groups & couples.",
+    "Northern Pakistan tour packages from Nawabshah: Hunza, Skardu, Kashmir, Naran & Swat for families, groups & couples.",
   path: "/packages/",
   keywords: [
     "Northern Pakistan tour packages from Nawabshah",

@@ -48,8 +48,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${dest.name} Tour from Nawabshah`,
     absoluteTitle: `${dest.name} Tour from Nawabshah | Khan Tours`,
     description: truncateMeta(
-      `${dest.name} (${dest.region}) tour guide from Nawabshah. Best time: ${dest.bestTime}. Family, group & 4x4 packages by Khan Tours.`,
-      155
+      `${dest.name} (${dest.region}) tour from Nawabshah. Best time: ${dest.bestTime}. Family, group & 4x4 tours by Khan Tours.`,
+      142
     ),
     path: `/destinations/${dest.slug}/`,
     keywords: [

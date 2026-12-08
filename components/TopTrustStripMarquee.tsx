@@ -96,7 +96,6 @@ export default function TopTrustStripMarquee() {
           }
         }}
         className="flex items-center gap-8 sm:gap-12 px-4 text-xs sm:text-sm font-medium overflow-x-auto no-scrollbar cursor-grab active:cursor-grabbing touch-pan-x"
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {repeated.map((item, idx) => {
           const Icon = item.icon;

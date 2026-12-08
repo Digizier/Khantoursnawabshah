@@ -28,7 +28,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Rent a Car, Coaster & Hotel Booking in Nawabshah",
   absoluteTitle: "Rent a Car & Coaster in Nawabshah | Khan Tours Nawabshah",
   description:
-    "Book AC Saloon Coasters, Hiace Grand Cabins, Toyota Corolla, Prado & 4x4 jeeps with driver in Nawabshah, Sindh, plus verified Islamabad & Northern Pakistan hotels.",
+    "Book AC Coasters, Hiace Grand Cabins, Corolla, Prado & 4x4 jeeps with driver in Nawabshah, Sindh plus Islamabad & Northern hotels.",
   path: "/rent-a-car-nawabshah/",
   keywords: [
     "Rent a car Nawabshah",

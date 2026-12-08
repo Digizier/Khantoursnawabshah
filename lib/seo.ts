@@ -32,7 +32,7 @@ interface BuildPageMetadataOptions {
   type?: "website" | "article";
 }
 
-export function truncateMeta(text: string, maxLen = 155): string {
+export function truncateMeta(text: string, maxLen = 146): string {
   const clean = text.replace(/\s+/g, " ").trim();
   if (clean.length <= maxLen) return clean;
   const sliced = clean.slice(0, maxLen - 1);
@@ -129,7 +129,6 @@ export function buildSiteGraphJsonLd() {
         logo: `${SITE_URL}/images/logo/khan-tours-nawabshah-logo.png`,
         url: `${SITE_URL}/`,
         telephone: "+923002870384",
-        email: "khantoursnawabshah@gmail.com",
         priceRange: "$$",
         slogan: "Explore the Nature With Us!",
         description:
