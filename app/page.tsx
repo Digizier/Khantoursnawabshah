@@ -22,8 +22,43 @@ import PackageCard from "@/components/PackageCard";
 import InquiryForm from "@/components/InquiryForm";
 import ReviewsMarquee from "@/components/ReviewsMarquee";
 import TrustBenefitsMarquee from "@/components/TrustBenefitsMarquee";
+import FaqSection from "@/components/FaqSection";
 import { TOUR_PACKAGES } from "@/data/tours";
 import { generateWhatsAppLink, DISPLAY_WHATSAPP } from "@/lib/whatsapp";
+import type { FaqItem } from "@/lib/seo";
+
+const HOME_FAQS: FaqItem[] = [
+  {
+    question: "Where is Khan Tours Nawabshah located and which cities do you serve?",
+    answer:
+      "Khan Tours Nawabshah is headquartered in Nawabshah (Shaheed Benazirabad), Sindh. We arrange direct departures and pickups across Nawabshah, Sakrand, Sanghar, Moro, Sukkur, Hyderabad, and connecting pickups in Islamabad.",
+  },
+  {
+    question: "How do tours travel from Nawabshah to Hunza, Skardu, Swat, and Kashmir?",
+    answer:
+      "Families and groups can depart directly from Nawabshah in our AC Saloon Coasters or Toyota Hiace Grand Cabins via motorway, or take a train/flight to Islamabad where our vehicle and mountain guide receive you.",
+  },
+  {
+    question: "Does Khan Tours Nawabshah provide Rent a Car and Coaster rental services?",
+    answer:
+      "Yes. Along with complete Northern Pakistan tour packages, we provide Toyota Corolla/Yaris sedans, Hiace Grand Cabins, AC Coasters, Prado SUVs, and 4x4 safari jeeps with experienced drivers plus verified hotel bookings.",
+  },
+  {
+    question: "Are your tour packages suitable for families, women, and senior citizens?",
+    answer:
+      "Yes. Every family tour is personally coordinated by founder Mohammed Murad Khan with decent family hotels, clean attached washrooms, ground-floor room assistance when needed, and comfortable highway rest stops.",
+  },
+  {
+    question: "What is the best time to visit Hunza, Skardu, Naran, and Neelum Valley?",
+    answer:
+      "Swat and Lower Neelum Valley are pleasant almost year-round, while Hunza, Skardu, Naran-Kaghan (Babusar Pass), Deosai Plains, and Minimarg/Domail are best explored from May through October.",
+  },
+  {
+    question: "How can I book a tour or get a custom quote from Nawabshah?",
+    answer:
+      "You can WhatsApp or call 0300-2870384 directly (or helplines 0300-8900025 / 0333-8900026) or submit the quick online inquiry form on our website with your dates and number of passengers.",
+  },
+];
 
 const REVIEWS_DATA = [
   {
@@ -244,66 +279,78 @@ export default function HomePage() {
               </p>
             </Link>
 
-            <div className="p-3 sm:p-4 rounded-xl bg-forest-900/60 hover:bg-forest-900 border border-forest-800 text-center transition-all group">
+            <Link
+              href="/rent-a-car-nawabshah/"
+              className="p-3 sm:p-4 rounded-xl bg-forest-900/60 hover:bg-forest-900 border border-forest-800 hover:border-gold-400/60 text-center transition-all group"
+            >
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-forest-800 group-hover:bg-gold-500 group-hover:text-forest-950 text-gold-300 flex items-center justify-center mx-auto mb-2 transition-colors">
                 <Hotel className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <h3 className="text-xs sm:text-sm font-bold text-white">
+              <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-gold-300">
                 Hotel Bookings
               </h3>
               <p className="text-[10px] text-gray-400 mt-0.5 hidden sm:block">
                 Verified resort stays
               </p>
-            </div>
+            </Link>
 
-            <div className="p-3 sm:p-4 rounded-xl bg-forest-900/60 hover:bg-forest-900 border border-forest-800 text-center transition-all group">
+            <Link
+              href="/rent-a-car-nawabshah/"
+              className="p-3 sm:p-4 rounded-xl bg-forest-900/60 hover:bg-forest-900 border border-forest-800 hover:border-gold-400/60 text-center transition-all group"
+            >
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-forest-800 group-hover:bg-gold-500 group-hover:text-forest-950 text-gold-300 flex items-center justify-center mx-auto mb-2 transition-colors">
                 <Car className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <h3 className="text-xs sm:text-sm font-bold text-white">
-                4x4 Transport
+              <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-gold-300">
+                Rent a Car &amp; 4x4
               </h3>
               <p className="text-[10px] text-gray-400 mt-0.5 hidden sm:block">
-                Coasters & safari jeeps
+                Coasters &amp; safari jeeps
               </p>
-            </div>
+            </Link>
           </div>
 
-          {/* Additional Services (اضافی سہولیات - Islamabad Gateway Hotels & Vehicles) */}
+          {/* Additional Services (Islamabad Gateway Hotels & Nawabshah/Sindh Fleet) */}
           <div className="mt-6 sm:mt-8 pt-6 sm:pt-8 border-t border-forest-900/80 grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 sm:p-5 rounded-2xl bg-forest-900/60 border border-forest-800/80 flex items-start gap-3.5 hover:border-gold-400/40 transition-colors">
+            <Link
+              href="/rent-a-car-nawabshah/"
+              className="p-4 sm:p-5 rounded-2xl bg-forest-900/60 border border-forest-800/80 flex items-start gap-3.5 hover:border-gold-400/60 transition-colors"
+            >
               <div className="w-11 h-11 rounded-xl bg-forest-800 text-gold-400 flex items-center justify-center flex-shrink-0 shadow-sm">
                 <Hotel className="w-5 h-5" />
               </div>
               <div className="space-y-1">
                 <span className="text-[10px] font-bold tracking-wider uppercase text-gold-400 block">
-                  اضافی سہولت • Islamabad & Northern Hubs
+                  <span lang="ur" dir="rtl">اضافی سہولت</span> • Islamabad &amp; Northern Hubs
                 </span>
-                <h4 className="text-sm sm:text-base font-bold text-white">
-                  معیاری ہوٹل بکنگ (Quality Hotel Reservations)
-                </h4>
-                <p className="text-xs text-gray-300 leading-relaxed">
+                <h3 className="text-sm sm:text-base font-bold text-white">
+                  Quality Hotel Reservations (<span lang="ur" dir="rtl">معیاری ہوٹل بکنگ</span>)
+                </h3>
+                <p className="text-xs text-gray-300 leading-relaxed" lang="ur" dir="rtl">
                   اسلام آباد سے نادرن ایریاز (ناران، سوات، ہنزہ، سکردو، نیلم ویلی) کے لیے بہترین تصدیق شدہ فیملی ہوٹلز، ریزورٹس اور لگژری کمروں کی بکنگ۔
                 </p>
               </div>
-            </div>
+            </Link>
 
-            <div className="p-4 sm:p-5 rounded-2xl bg-forest-900/60 border border-forest-800/80 flex items-start gap-3.5 hover:border-gold-400/40 transition-colors">
+            <Link
+              href="/rent-a-car-nawabshah/"
+              className="p-4 sm:p-5 rounded-2xl bg-forest-900/60 border border-forest-800/80 flex items-start gap-3.5 hover:border-gold-400/60 transition-colors"
+            >
               <div className="w-11 h-11 rounded-xl bg-forest-800 text-gold-400 flex items-center justify-center flex-shrink-0 shadow-sm">
                 <Car className="w-5 h-5" />
               </div>
               <div className="space-y-1">
                 <span className="text-[10px] font-bold tracking-wider uppercase text-gold-400 block">
-                  اضافی سہولت • Islamabad & Sindh Fleet
+                  <span lang="ur" dir="rtl">اضافی سہولت</span> • Nawabshah &amp; Islamabad Fleet
                 </span>
-                <h4 className="text-sm sm:text-base font-bold text-white">
-                  گاڑیوں کی بکنگ (Dedicated Mountain Fleet Rentals)
-                </h4>
-                <p className="text-xs text-gray-300 leading-relaxed">
-                  اسلام آباد اور سندھ سے مختلف سیاحتی مقامات کے لیے بااعتماد AC سیلون کوسٹرز، ٹویوٹا گرینڈ کیبنز، پراڈو اور 4x4 پہاڑی جیپوں کی بکنگ۔
+                <h3 className="text-sm sm:text-base font-bold text-white">
+                  Rent a Car &amp; Mountain Fleet (<span lang="ur" dir="rtl">گاڑیوں کی بکنگ</span>)
+                </h3>
+                <p className="text-xs text-gray-300 leading-relaxed" lang="ur" dir="rtl">
+                  نوابشاہ، سندھ اور اسلام آباد سے سیاحتی مقامات کے لیے AC سیلون کوسٹرز، ٹویوٹا گرینڈ کیبنز، پراڈو، کرولا اور 4x4 پہاڑی جیپوں کی بکنگ۔
                 </p>
               </div>
-            </div>
+            </Link>
           </div>
         </div>
       </section>
@@ -472,7 +519,65 @@ export default function HomePage() {
         <ReviewsMarquee reviews={REVIEWS_DATA} />
       </section>
 
-      {/* 9. Booking & Inquiry Form Anchor Section */}
+      {/* 9. Nawabshah Travel Logistics Comparison (AEO / Local SEO) */}
+      <section className="py-8 sm:py-12 bg-white border-t border-gray-200/80">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="text-xs font-bold text-gold-600 uppercase tracking-widest block mb-1">
+              Departing from Shaheed Benazirabad &amp; Sindh
+            </span>
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-gray-900 tracking-tight">
+              How We Organize Northern Tours from Nawabshah
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-600 mt-1">
+              Choose the travel mode that suits your family, student batch, or corporate group best.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-gray-200/90 shadow-subtle">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm bg-white">
+              <thead>
+                <tr className="bg-forest-950 text-white">
+                  <th className="p-3.5 font-bold">Departure Option</th>
+                  <th className="p-3.5 font-bold">Vehicle &amp; Connection</th>
+                  <th className="p-3.5 font-bold">Ideal For</th>
+                  <th className="p-3.5 font-bold">Khan Tours Support</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200">
+                <tr>
+                  <td className="p-3.5 font-bold text-gray-900">Direct from Nawabshah</td>
+                  <td className="p-3.5 text-gray-700">AC Saloon Coaster / Toyota Grand Cabin</td>
+                  <td className="p-3.5 text-gray-700">Large Families, University &amp; Group Tours</td>
+                  <td className="p-3.5 text-gray-600">Doorstep Sindh pickup, motorway halts &amp; full tour escort</td>
+                </tr>
+                <tr className="bg-ivory-50/70">
+                  <td className="p-3.5 font-bold text-gray-900">Train + Islamabad Pickup</td>
+                  <td className="p-3.5 text-gray-700">Green Line / Express Train + Private Car/Van</td>
+                  <td className="p-3.5 text-gray-700">Families with Seniors &amp; Children</td>
+                  <td className="p-3.5 text-gray-600">Islamabad station pickup, transit hotel &amp; 4x4 jeeps</td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 font-bold text-gray-900">Flight + Islamabad / Skardu</td>
+                  <td className="p-3.5 text-gray-700">Karachi/Sukkur Flight + Prado / Sedan</td>
+                  <td className="p-3.5 text-gray-700">Honeymoon Couples &amp; Short Vacations</td>
+                  <td className="p-3.5 text-gray-600">Airport meet-and-greet, executive rooms &amp; private chauffeur</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. Frequently Asked Questions (AEO / GEO + FAQPage Schema) */}
+      <FaqSection
+        eyebrow="Nawabshah Travel & Tour FAQs"
+        heading="Common Questions About Khan Tours Nawabshah"
+        subheading="Clear answers on departure logistics, vehicle rentals, family privacy, and Northern Pakistan tour planning."
+        faqs={HOME_FAQS}
+      />
+
+      {/* 11. Booking & Inquiry Form Anchor Section */}
       <section id="inquiry" className="py-8 sm:py-12 bg-white border-t border-gray-200/80">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <InquiryForm />

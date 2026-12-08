@@ -96,6 +96,14 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
+                    href="/rent-a-car-nawabshah"
+                    className="text-gray-400 hover:text-gold-300 transition-colors"
+                  >
+                    Rent a Car &amp; Coaster
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/packages"
                     className="text-gray-400 hover:text-gold-300 transition-colors"
                   >
@@ -187,7 +195,7 @@ export default function Footer() {
             <div className="space-y-1.5 sm:space-y-2 text-xs">
               <div className="flex items-start gap-2 text-gray-400">
                 <MapPin className="w-3.5 h-3.5 text-gold-400 flex-shrink-0 mt-0.5" />
-                <span>Nawabshah, Sindh, Pakistan</span>
+                <span>Nawabshah (Shaheed Benazirabad), Sindh, Pakistan</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-gold-400 flex-shrink-0" />

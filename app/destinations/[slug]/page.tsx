@@ -20,6 +20,12 @@ import { DESTINATIONS, Destination } from "@/data/destinations";
 import { TOUR_PACKAGES } from "@/data/tours";
 import { generateWhatsAppLink, DISPLAY_WHATSAPP } from "@/lib/whatsapp";
 import PackageCard from "@/components/PackageCard";
+import {
+  buildBreadcrumbJsonLd,
+  buildDestinationJsonLd,
+  buildPageMetadata,
+  truncateMeta,
+} from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{
@@ -38,10 +44,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const dest = DESTINATIONS.find((d) => d.slug === slug);
   if (!dest) return { title: "Destination Not Found" };
 
-  return {
-    title: `${dest.name} Tour Guide | Khan Tours Nawabshah`,
-    description: `Complete travel guide for ${dest.name} (${dest.region}). Organized tours, family packages, and 4x4 transport departing from Nawabshah, Sindh.`,
-  };
+  return buildPageMetadata({
+    title: `${dest.name} Tour from Nawabshah`,
+    absoluteTitle: `${dest.name} Tour from Nawabshah | Khan Tours`,
+    description: truncateMeta(
+      `${dest.name} (${dest.region}) tour guide from Nawabshah. Best time: ${dest.bestTime}. Family, group & 4x4 packages by Khan Tours.`,
+      155
+    ),
+    path: `/destinations/${dest.slug}/`,
+    keywords: [
+      `${dest.name} tour from Nawabshah`,
+      `${dest.name} packages Sindh`,
+      `${dest.name} travel guide`,
+      "Khan Tours Nawabshah",
+    ],
+    image: dest.image,
+    imageAlt: `${dest.name} (${dest.region}) - Khan Tours Nawabshah`,
+  });
 }
 
 export default async function DestinationDetailPage({ params }: PageProps) {
@@ -63,8 +82,23 @@ export default async function DestinationDetailPage({ params }: PageProps) {
     destination: `${dest.name} (${dest.region})`,
   });
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Destinations", path: "/destinations/" },
+    { name: dest.name, path: `/destinations/${dest.slug}/` },
+  ]);
+  const destinationJsonLd = buildDestinationJsonLd(dest);
+
   return (
     <div className="w-full bg-ivory-50 pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(destinationJsonLd) }}
+      />
       {/* Breadcrumbs */}
       <div className="bg-white border-b border-gray-200 py-3 px-4 sm:px-6 lg:px-8 text-xs text-gray-500">
         <div className="max-w-7xl mx-auto flex items-center gap-1.5 flex-wrap">
@@ -131,6 +165,9 @@ export default async function DestinationDetailPage({ params }: PageProps) {
               </h2>
               <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
                 {dest.description}
+              </p>
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed pt-1">
+                <strong>Departing from Nawabshah &amp; Sindh:</strong> Khan Tours Nawabshah organizes complete family, honeymoon, and group departures to {dest.name} ({dest.region}). Travelers from Nawabshah, Shaheed Benazirabad, Sukkur, and Hyderabad can join our dedicated AC Coasters or Toyota Hiace Grand Cabins directly from Sindh, or opt for train/flight arrival in Islamabad with private 4x4 mountain transport and verified family hotel stays.
               </p>
             </div>
 

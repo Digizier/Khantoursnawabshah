@@ -19,6 +19,12 @@ import {
 import { TOUR_PACKAGES, TourPackage } from "@/data/tours";
 import { generateWhatsAppLink, DISPLAY_WHATSAPP } from "@/lib/whatsapp";
 import InquiryForm from "@/components/InquiryForm";
+import {
+  buildBreadcrumbJsonLd,
+  buildPackageJsonLd,
+  buildPageMetadata,
+  truncateMeta,
+} from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{
@@ -37,10 +43,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const tour = TOUR_PACKAGES.find((p) => p.slug === slug);
   if (!tour) return { title: "Package Not Found" };
 
-  return {
-    title: `${tour.title} | Khan Tours Nawabshah`,
-    description: `${tour.summary} Departures from Nawabshah, Sindh. Organized by Khan Tours Nawabshah.`,
-  };
+  const suffix = tour.title.length > 40 ? "Khan Tours" : "Khan Tours Nawabshah";
+  return buildPageMetadata({
+    title: tour.title,
+    absoluteTitle: `${tour.title} | ${suffix}`,
+    description: truncateMeta(
+      `${tour.duration} ${tour.categoryLabel} from Nawabshah: ${tour.summary}`,
+      155
+    ),
+    path: `/packages/${tour.slug}/`,
+    keywords: [
+      `${tour.destination} tour from Nawabshah`,
+      `${tour.title}`,
+      `${tour.categoryLabel} Nawabshah`,
+      "Khan Tours Nawabshah",
+    ],
+    image: tour.image,
+    imageAlt: `${tour.title} - Khan Tours Nawabshah`,
+  });
 }
 
 export default async function PackageDetailPage({ params }: PageProps) {
@@ -57,8 +77,23 @@ export default async function PackageDetailPage({ params }: PageProps) {
     category: tour.categoryLabel,
   });
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Tour Packages", path: "/packages/" },
+    { name: tour.title, path: `/packages/${tour.slug}/` },
+  ]);
+  const packageJsonLd = buildPackageJsonLd(tour);
+
   return (
     <div className="w-full bg-ivory-50 pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(packageJsonLd) }}
+      />
       {/* Breadcrumb Navigation */}
       <div className="bg-white border-b border-gray-200 py-3 px-4 sm:px-6 lg:px-8 text-xs text-gray-500">
         <div className="max-w-7xl mx-auto flex items-center gap-1.5 flex-wrap">
@@ -163,9 +198,9 @@ export default async function PackageDetailPage({ params }: PageProps) {
                       {item.day}
                     </div>
                     <div className="flex-1 bg-ivory-50 p-4 rounded-xl border border-gray-200/70">
-                      <h4 className="text-xs sm:text-sm font-bold text-gray-900 mb-1">
+                      <h3 className="text-xs sm:text-sm font-bold text-gray-900 mb-1">
                         Day {item.day}: {item.title}
-                      </h4>
+                      </h3>
                       <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                         {item.description}
                       </p>

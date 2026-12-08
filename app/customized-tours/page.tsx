@@ -5,16 +5,34 @@ import { Metadata } from "next";
 import { Compass, CheckCircle2, Car, Hotel, Calendar, MessageCircle, Phone } from "lucide-react";
 import InquiryForm from "@/components/InquiryForm";
 import { generateWhatsAppLink, DISPLAY_WHATSAPP } from "@/lib/whatsapp";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Customized Tour Planning | Khan Tours Nawabshah",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Customized Tour Planning",
   description:
-    "Design your own custom tour to Northern Pakistan from Nawabshah, Sindh. Pick your vehicle, dates, and hotels for family, friends, or corporate groups.",
-};
+    "Plan a tailor-made Northern Pakistan tour from Nawabshah, Sindh. Pick your dates, AC vehicle (Corolla, Prado, Coaster) and verified family hotels.",
+  path: "/customized-tours/",
+  keywords: [
+    "Customized tours from Nawabshah",
+    "Private tour planner Sindh",
+    "Custom Hunza Skardu tour Nawabshah",
+  ],
+  image: "/images/tours/4x4-mountain-jeep-safari.webp",
+  imageAlt: "Customized Northern Pakistan Tour Planning from Nawabshah",
+});
 
 export default function CustomizedToursPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Customized Tours", path: "/customized-tours/" },
+  ]);
+
   return (
     <div className="w-full bg-ivory-50 pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Hero */}
       <section className="relative py-14 sm:py-20 bg-forest-950 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-20">
@@ -61,7 +79,7 @@ export default function CustomizedToursPage() {
                   1
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900">Choose Your Valleys</h4>
+                  <h3 className="text-sm font-bold text-gray-900">Choose Your Valleys</h3>
                   <p className="text-xs text-gray-600 mt-0.5">
                     Select any combination: Hunza, Skardu, Basho Valley, Neelum Valley, Naran, Swat, or Astore/Minimarg.
                   </p>
@@ -73,7 +91,7 @@ export default function CustomizedToursPage() {
                   2
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900">Select Your Transport</h4>
+                  <h3 className="text-sm font-bold text-gray-900">Select Your Transport</h3>
                   <p className="text-xs text-gray-600 mt-0.5">
                     Dedicated Toyota Corolla, Prado, Hiace Grand Cabin, or 29-seater Saloon Coaster (departing from Sindh or Islamabad pickup).
                   </p>
@@ -85,7 +103,7 @@ export default function CustomizedToursPage() {
                   3
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900">Set Your Dates & Hotels</h4>
+                  <h3 className="text-sm font-bold text-gray-900">Set Your Dates &amp; Hotels</h3>
                   <p className="text-xs text-gray-600 mt-0.5">
                     Choose standard or luxury hotel categories with verified family privacy, scenic river views, or Islamabad transit stays.
                   </p>
@@ -97,7 +115,7 @@ export default function CustomizedToursPage() {
                   4
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900">Get Transparent Quote</h4>
+                  <h3 className="text-sm font-bold text-gray-900">Get Transparent Quote</h3>
                   <p className="text-xs text-gray-600 mt-0.5">
                     Mohammed Murad Khan reviews your plan and sends a detailed day-wise quote via WhatsApp.
                   </p>
@@ -106,7 +124,7 @@ export default function CustomizedToursPage() {
             </div>
 
             <div className="p-5 rounded-2xl bg-forest-950 text-white space-y-3">
-              <h4 className="text-sm font-bold text-gold-300">Need Instant Assistance?</h4>
+              <h3 className="text-sm font-bold text-gold-300">Need Instant Assistance?</h3>
               <p className="text-xs text-gray-300">
                 Call our helpline directly to speak with our travel manager:
               </p>

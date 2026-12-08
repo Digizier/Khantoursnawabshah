@@ -4,16 +4,34 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { MapPin, ArrowRight, Compass, ShieldCheck } from "lucide-react";
 import { DESTINATIONS } from "@/data/destinations";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Destinations in Northern Pakistan | Khan Tours Nawabshah",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Northern Pakistan Destinations",
   description:
-    "Explore the top travel destinations of Northern Pakistan with Khan Tours Nawabshah: Hunza Valley, Skardu Baltistan, Basho Valley, Azad Kashmir, Naran Kaghan, Swat, Astore, Minimarg, and Domail.",
-};
+    "Explore Hunza, Skardu, Basho Valley, Azad Kashmir, Naran Kaghan, Swat, Astore & Minimarg tour guides with direct departures from Nawabshah.",
+  path: "/destinations/",
+  keywords: [
+    "Northern Pakistan destinations from Nawabshah",
+    "Hunza Skardu Kashmir tours Nawabshah",
+    "Swat Naran tour guide Sindh",
+  ],
+  image: "/images/hero/banner-3.webp",
+  imageAlt: "Northern Pakistan Travel Destinations from Nawabshah",
+});
 
 export default function DestinationsPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Destinations", path: "/destinations/" },
+  ]);
+
   return (
     <div className="w-full bg-ivory-50 pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Banner */}
       <section className="relative py-12 sm:py-16 bg-forest-950 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-20">
@@ -75,9 +93,9 @@ export default function DestinationsPage() {
 
               <div className="p-4 flex-1 flex flex-col justify-between space-y-2">
                 <div>
-                  <h3 className="font-bold text-sm text-gray-900 group-hover:text-forest-700 transition-colors">
+                  <h2 className="font-bold text-sm text-gray-900 group-hover:text-forest-700 transition-colors">
                     {dest.tagline}
-                  </h3>
+                  </h2>
                   <p className="text-xs text-gray-600 line-clamp-2 mt-1 leading-relaxed">
                     {dest.description}
                   </p>

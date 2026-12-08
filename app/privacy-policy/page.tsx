@@ -2,15 +2,27 @@ import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck, ChevronRight } from "lucide-react";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Khan Tours Nawabshah",
-  description: "Privacy policy for Khan Tours Nawabshah. How we handle customer booking information and inquiries.",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Privacy Policy",
+  description:
+    "Privacy policy for Khan Tours Nawabshah. Learn how we protect customer booking details, CNIC verification info, and WhatsApp inquiries.",
+  path: "/privacy-policy/",
+});
 
 export default function PrivacyPolicyPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Privacy Policy", path: "/privacy-policy/" },
+  ]);
+
   return (
     <div className="w-full bg-ivory-50 py-12 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex items-center gap-1.5 text-xs text-gray-500 mb-2">
           <Link href="/" className="hover:text-forest-800">Home</Link>

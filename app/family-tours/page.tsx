@@ -5,19 +5,50 @@ import { Metadata } from "next";
 import { Users, ShieldCheck, CheckCircle2, MessageCircle, Heart, Phone } from "lucide-react";
 import { TOUR_PACKAGES } from "@/data/tours";
 import PackageCard from "@/components/PackageCard";
+import FaqSection from "@/components/FaqSection";
 import { generateWhatsAppLink, DISPLAY_WHATSAPP } from "@/lib/whatsapp";
+import { buildBreadcrumbJsonLd, buildPageMetadata, type FaqItem } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Family Tour Packages to Northern Pakistan | Khan Tours Nawabshah",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Family Tour Packages from Nawabshah",
   description:
-    "Safe, private, and comfortable family tour packages to Hunza, Skardu, Swat, Naran, and Azad Kashmir departing from Nawabshah, Sindh. Organized with clean hotels and respectful care.",
-};
+    "Safe, private family tour packages from Nawabshah, Sindh to Hunza, Skardu, Swat, Naran & Azad Kashmir with clean family hotels and AC transport.",
+  path: "/family-tours/",
+  keywords: [
+    "Family tour packages from Nawabshah",
+    "Family tours Sindh to Northern Pakistan",
+    "Private family trip Hunza Kashmir Nawabshah",
+  ],
+  image: "/images/hero/banner-2.webp",
+  imageAlt: "Family Tour Packages from Nawabshah - Khan Tours",
+});
+
+const FAMILY_FAQS: FaqItem[] = [
+  {
+    question: "Are family tours suitable for elderly parents and young children from Nawabshah?",
+    answer:
+      "Yes. We plan comfortable pacing with regular rest stops, clean washrooms, ground-floor rooms on request, and AC transport from Nawabshah or Islamabad.",
+  },
+  {
+    question: "Can we book a private family car or Grand Cabin instead of joining a group?",
+    answer:
+      "Yes. Families can book an exclusive private Toyota Corolla, Hiace Grand Cabin, or Prado solely for their own family with zero seat sharing.",
+  },
+];
 
 export default function FamilyToursPage() {
   const familyTours = TOUR_PACKAGES.filter((p) => p.category === "family");
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Family Tours", path: "/family-tours/" },
+  ]);
 
   return (
-    <div className="w-full bg-ivory-50 pb-16">
+    <div className="w-full bg-ivory-50 pb-4">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Hero */}
       <section className="relative py-14 sm:py-20 bg-forest-950 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-20">
@@ -51,7 +82,7 @@ export default function FamilyToursPage() {
             <div className="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center font-bold">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-gray-900">Family Privacy Assured</h3>
+            <h2 className="text-base font-bold text-gray-900">Family Privacy Assured</h2>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
               We handpick hotels with clean, attached washrooms, 24/7 hot water, and a respectful family environment.
             </p>
@@ -61,7 +92,7 @@ export default function FamilyToursPage() {
             <div className="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center font-bold">
               <Users className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-gray-900">Comfortable Pacing</h3>
+            <h2 className="text-base font-bold text-gray-900">Comfortable Pacing</h2>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
               No exhausting marathon drives. Daily itineraries include regular tea halts, prayer breaks, and scenic rests.
             </p>
@@ -71,7 +102,7 @@ export default function FamilyToursPage() {
             <div className="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center font-bold">
               <Heart className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-gray-900">Dedicated Care for Elders</h3>
+            <h2 className="text-base font-bold text-gray-900">Dedicated Care for Elders</h2>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
               Assistance with ground-floor hotel rooms, smooth boarding, and high-clearance jeeps for sightseeing points.
             </p>
@@ -118,6 +149,11 @@ export default function FamilyToursPage() {
           </a>
         </div>
       </section>
+
+      <FaqSection
+        heading="Family Tour FAQs for Nawabshah Families"
+        faqs={FAMILY_FAQS}
+      />
     </div>
   );
 }

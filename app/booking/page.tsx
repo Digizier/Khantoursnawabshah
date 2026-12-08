@@ -5,16 +5,34 @@ import { Metadata } from "next";
 import { MessageCircle, Phone, CheckCircle2, ShieldCheck, Clock, Calendar } from "lucide-react";
 import InquiryForm from "@/components/InquiryForm";
 import { generateWhatsAppLink, DISPLAY_WHATSAPP } from "@/lib/whatsapp";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Book Tour / Travel Inquiry | Khan Tours Nawabshah",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Book Tour & Travel Inquiry",
   description:
-    "Book your Northern Pakistan tour with Khan Tours Nawabshah. Fill out our simple inquiry form or connect directly on WhatsApp at 0300-2870384.",
-};
+    "Book your Northern Pakistan tour or Coaster rental from Nawabshah. Submit our quick booking form or chat on WhatsApp at 0300-2870384.",
+  path: "/booking/",
+  keywords: [
+    "Book Northern Pakistan tour Nawabshah",
+    "Khan Tours Nawabshah booking",
+    "Tour booking near me Nawabshah",
+  ],
+  image: "/images/hero/banner-2.webp",
+  imageAlt: "Book Northern Pakistan Tour with Khan Tours Nawabshah",
+});
 
 export default function BookingPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Book a Tour", path: "/booking/" },
+  ]);
+
   return (
     <div className="w-full bg-ivory-50 pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Banner */}
       <section className="relative py-12 sm:py-16 bg-forest-950 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-20">
@@ -52,9 +70,9 @@ export default function BookingPage() {
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>Method A: Fastest Response</span>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-gray-900">
+              <h2 className="text-lg sm:text-xl font-bold text-gray-900">
                 Direct WhatsApp Booking
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                 Connect instantly with Mohammed Murad Khan to check live dates, family rooms, and vehicle availability in real time.
               </p>
@@ -90,9 +108,9 @@ export default function BookingPage() {
                 <Clock className="w-3.5 h-3.5" />
                 <span>Method B: Detailed Form</span>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-gray-900">
+              <h2 className="text-lg sm:text-xl font-bold text-gray-900">
                 Online Inquiry Form
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                 Fill in your destination, dates, and family size below. We review your requirements and prepare a custom proposal.
               </p>

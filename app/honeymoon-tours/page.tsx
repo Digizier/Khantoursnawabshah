@@ -5,19 +5,50 @@ import { Metadata } from "next";
 import { Heart, ShieldCheck, Car, Star, MessageCircle, Phone } from "lucide-react";
 import { TOUR_PACKAGES } from "@/data/tours";
 import PackageCard from "@/components/PackageCard";
+import FaqSection from "@/components/FaqSection";
 import { generateWhatsAppLink, DISPLAY_WHATSAPP } from "@/lib/whatsapp";
+import { buildBreadcrumbJsonLd, buildPageMetadata, type FaqItem } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Honeymoon Tour Packages | Khan Tours Nawabshah",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Honeymoon Tour Packages from Nawabshah",
   description:
-    "Romantic and private honeymoon tours to Azad Kashmir, Neelum Valley, Hunza, and Swat departing from Nawabshah, Sindh. Private luxury car and scenic boutique stays.",
-};
+    "Private honeymoon tour packages from Nawabshah, Sindh to Azad Kashmir, Neelum Valley, Hunza & Swat with private AC car and executive rooms.",
+  path: "/honeymoon-tours/",
+  keywords: [
+    "Honeymoon tour packages from Nawabshah",
+    "Couple tour packages Sindh to Kashmir",
+    "Private honeymoon Hunza Swat Nawabshah",
+  ],
+  image: "/images/destinations/taobutt-neelum-valley.webp",
+  imageAlt: "Private Honeymoon Tour Packages from Nawabshah",
+});
+
+const HONEYMOON_FAQS: FaqItem[] = [
+  {
+    question: "Can honeymoon couples travel privately from Nawabshah or join from Islamabad?",
+    answer:
+      "Both options are available. Couples can book a private Toyota Corolla or Prado directly from Nawabshah/Sindh, or fly/take the train to Islamabad where our private car and chauffeur meet you.",
+  },
+  {
+    question: "Which northern destinations are best for honeymoon tours?",
+    answer:
+      "Neelum Valley (Keran, Sharda, Taobutt), Swat & Kalam, and Hunza Valley (Karimabad & Attabad Lake) are the top honeymoon picks with peaceful riverfront or valley-view executive rooms.",
+  },
+];
 
 export default function HoneymoonToursPage() {
   const honeymoonTours = TOUR_PACKAGES.filter((p) => p.category === "honeymoon");
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Honeymoon Tours", path: "/honeymoon-tours/" },
+  ]);
 
   return (
-    <div className="w-full bg-ivory-50 pb-16">
+    <div className="w-full bg-ivory-50 pb-4">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Hero */}
       <section className="relative py-14 sm:py-20 bg-forest-950 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-25">
@@ -52,7 +83,7 @@ export default function HoneymoonToursPage() {
             <div className="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center font-bold">
               <Car className="w-5 h-5 text-forest-700" />
             </div>
-            <h3 className="text-base font-bold text-gray-900">Dedicated Private Car</h3>
+            <h2 className="text-base font-bold text-gray-900">Dedicated Private Car</h2>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
               Travel exclusively in a private air-conditioned car with a professional, courteous chauffeur. Zero sharing.
             </p>
@@ -62,7 +93,7 @@ export default function HoneymoonToursPage() {
             <div className="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center font-bold">
               <Star className="w-5 h-5 text-gold-500" />
             </div>
-            <h3 className="text-base font-bold text-gray-900">Scenic Executive Rooms</h3>
+            <h2 className="text-base font-bold text-gray-900">Scenic Executive Rooms</h2>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
               Riverfront balconies, valley panoramas, modern amenities, and complimentary honeymoon room decor on arrival.
             </p>
@@ -72,7 +103,7 @@ export default function HoneymoonToursPage() {
             <div className="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center font-bold">
               <ShieldCheck className="w-5 h-5 text-forest-700" />
             </div>
-            <h3 className="text-base font-bold text-gray-900">Absolute Privacy & Flexible Pacing</h3>
+            <h2 className="text-base font-bold text-gray-900">Absolute Privacy &amp; Flexible Pacing</h2>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
               Wake up at your leisure, linger by emerald waterfalls, and dine quietly without rigid group deadlines.
             </p>
@@ -119,6 +150,11 @@ export default function HoneymoonToursPage() {
           </a>
         </div>
       </section>
+
+      <FaqSection
+        heading="Honeymoon Tour FAQs"
+        faqs={HONEYMOON_FAQS}
+      />
     </div>
   );
 }

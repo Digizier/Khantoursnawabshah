@@ -14,13 +14,18 @@ interface Review {
 export default function ReviewsMarquee({ reviews }: { reviews: Review[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isInteracting, setIsInteracting] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const isPointerDown = useRef(false);
   const startX = useRef(0);
   const startScrollLeft = useRef(0);
   const resumeTimer = useRef<NodeJS.Timeout | null>(null);
 
-  // Triple duplicated list for smooth continuous infinite loop
-  const duplicated = [...reviews, ...reviews, ...reviews];
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  // Render 1x in static HTML for clean DOM/SEO, expand to 3x after hydration for seamless loop
+  const duplicated = isMounted ? [...reviews, ...reviews, ...reviews] : reviews;
 
   useEffect(() => {
     const el = containerRef.current;
@@ -96,6 +101,7 @@ export default function ReviewsMarquee({ reviews }: { reviews: Review[] }) {
         {duplicated.map((rev, idx) => (
           <div
             key={`${rev.name}-${idx}`}
+            aria-hidden={idx >= reviews.length || undefined}
             className="w-[82vw] sm:w-[50vw] md:w-96 flex-shrink-0 bg-white p-4 sm:p-5 rounded-2xl border border-gray-200/80 shadow-subtle flex flex-col justify-between select-none"
           >
             <div>

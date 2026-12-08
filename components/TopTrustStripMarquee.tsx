@@ -13,13 +13,20 @@ const TRUST_ITEMS = [
 export default function TopTrustStripMarquee() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isInteracting, setIsInteracting] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const isPointerDown = useRef(false);
   const startX = useRef(0);
   const startScrollLeft = useRef(0);
   const resumeTimer = useRef<NodeJS.Timeout | null>(null);
 
-  // Repeat 4 times for seamless continuous infinite marquee
-  const repeated = [...TRUST_ITEMS, ...TRUST_ITEMS, ...TRUST_ITEMS, ...TRUST_ITEMS];
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  // Render 1x in static HTML for lean DOM, expand to 4x after hydration for seamless loop
+  const repeated = isMounted
+    ? [...TRUST_ITEMS, ...TRUST_ITEMS, ...TRUST_ITEMS, ...TRUST_ITEMS]
+    : TRUST_ITEMS;
 
   useEffect(() => {
     const el = containerRef.current;

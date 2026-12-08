@@ -15,16 +15,35 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { generateWhatsAppLink, DISPLAY_WHATSAPP } from "@/lib/whatsapp";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us | Khan Tours Nawabshah",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Us",
   description:
-    "Learn about Khan Tours Nawabshah, founded by Mohammed Murad Khan. Dedicated to safe, memorable, and affordable family and group tours to Northern Pakistan from Sindh.",
-};
+    "Meet Mohammed Murad Khan, founder of Khan Tours Nawabshah. Safe, family-friendly & group tours from Nawabshah, Sindh to Hunza, Skardu, Swat & Kashmir.",
+  path: "/about/",
+  keywords: [
+    "About Khan Tours Nawabshah",
+    "Mohammed Murad Khan tour operator",
+    "Best travel agency in Nawabshah",
+    "Tour company Shaheed Benazirabad",
+  ],
+  image: "/images/founder/mohammed-murad-khan-founder.webp",
+  imageAlt: "Mohammed Murad Khan - Founder of Khan Tours Nawabshah",
+});
 
 export default function AboutPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "About Us", path: "/about/" },
+  ]);
+
   return (
     <div className="w-full bg-ivory-50 pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Page Header Banner */}
       <section className="relative py-14 sm:py-20 bg-forest-950 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-25">
@@ -68,7 +87,7 @@ export default function AboutPage() {
                 <span className="text-xs font-bold text-gold-400 uppercase tracking-wider block">
                   Lead Tour Guide & Founder
                 </span>
-                <h3 className="text-lg font-bold">Mohammed Murad Khan</h3>
+                <h2 className="text-lg font-bold">Mohammed Murad Khan</h2>
                 <p className="text-xs text-gray-300">Nawabshah, Sindh, Pakistan</p>
               </div>
             </div>
@@ -110,7 +129,7 @@ export default function AboutPage() {
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-5 h-5 text-forest-700 flex-shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="font-bold text-gray-900 text-sm">Direct Local Departure</h4>
+                  <h3 className="font-bold text-gray-900 text-sm">Direct Local Departure</h3>
                   <p className="text-xs text-gray-600">Departures organized straight from Nawabshah, Sukkur, and Sindh.</p>
                 </div>
               </div>
@@ -118,7 +137,7 @@ export default function AboutPage() {
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-5 h-5 text-forest-700 flex-shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="font-bold text-gray-900 text-sm">Verified Family Stays</h4>
+                  <h3 className="font-bold text-gray-900 text-sm">Verified Family Stays</h3>
                   <p className="text-xs text-gray-600">Handpicked hotels with clean washrooms and family privacy.</p>
                 </div>
               </div>
@@ -126,7 +145,7 @@ export default function AboutPage() {
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-5 h-5 text-forest-700 flex-shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="font-bold text-gray-900 text-sm">4x4 Mountain Fleet</h4>
+                  <h3 className="font-bold text-gray-900 text-sm">4x4 Mountain Fleet</h3>
                   <p className="text-xs text-gray-600">Off-road jeeps for Ratti Gali, Taobutt, Saif-ul-Malook, and Deosai.</p>
                 </div>
               </div>
@@ -134,7 +153,7 @@ export default function AboutPage() {
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-5 h-5 text-forest-700 flex-shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="font-bold text-gray-900 text-sm">On-Ground Leadership</h4>
+                  <h3 className="font-bold text-gray-900 text-sm">On-Ground Leadership</h3>
                   <p className="text-xs text-gray-600">Accompanied and coordinated by experienced mountain leaders.</p>
                 </div>
               </div>

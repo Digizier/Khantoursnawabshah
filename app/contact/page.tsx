@@ -14,16 +14,35 @@ import {
 } from "lucide-react";
 import InquiryForm from "@/components/InquiryForm";
 import { generateWhatsAppLink, DISPLAY_WHATSAPP, CALL_NUMBERS } from "@/lib/whatsapp";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us | Khan Tours Nawabshah",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact Us",
   description:
-    "Get in touch with Khan Tours Nawabshah, Sindh. Call 0300-2870384, chat on WhatsApp, or visit our office for Northern Pakistan tour bookings.",
-};
+    "Contact Khan Tours Nawabshah, Shaheed Benazirabad, Sindh. Call or WhatsApp 0300-2870384 for Northern Pakistan tours, Coaster & car rentals.",
+  path: "/contact/",
+  keywords: [
+    "Contact Khan Tours Nawabshah",
+    "Khan Tours Nawabshah phone number",
+    "Travel agency near me Nawabshah",
+    "Nawabshah tour office contact",
+  ],
+  image: "/images/destinations/kaghan-river-stream.webp",
+  imageAlt: "Contact Khan Tours Nawabshah",
+});
 
 export default function ContactPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Contact Us", path: "/contact/" },
+  ]);
+
   return (
     <div className="w-full bg-ivory-50 pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Page Header */}
       <section className="relative py-12 sm:py-16 bg-forest-950 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-20">
@@ -62,10 +81,10 @@ export default function ContactPage() {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-gray-900">
+                  <h2 className="text-base font-bold text-gray-900">
                     Office Location
-                  </h3>
-                  <p className="text-xs text-gray-500">Nawabshah, Sindh, Pakistan</p>
+                  </h2>
+                  <p className="text-xs text-gray-500">Nawabshah (Shaheed Benazirabad), Sindh</p>
                 </div>
               </div>
 
@@ -89,9 +108,9 @@ export default function ContactPage() {
 
             {/* Direct Phone & WhatsApp Lines */}
             <div className="bg-white rounded-2xl p-6 border border-gray-200/80 shadow-subtle space-y-4">
-              <h3 className="text-sm font-bold text-gray-900 border-l-3 border-forest-800 pl-2">
+              <h2 className="text-sm font-bold text-gray-900 border-l-3 border-forest-800 pl-2">
                 Direct Contact Lines
-              </h3>
+              </h2>
 
               <div className="space-y-3 text-xs sm:text-sm">
                 <div className="flex items-center justify-between p-3 rounded-xl bg-ivory-50 border border-gray-200/70">
@@ -161,7 +180,7 @@ export default function ContactPage() {
 
             {/* Social Media & Review Links */}
             <div className="bg-white rounded-2xl p-6 border border-gray-200/80 shadow-subtle space-y-3">
-              <h3 className="text-sm font-bold text-gray-900">Follow Our Tour Updates</h3>
+              <h2 className="text-sm font-bold text-gray-900">Follow Our Tour Updates</h2>
               <p className="text-xs text-gray-500">
                 Watch real tour videos, daily reels, and customer feedback across our official channels:
               </p>

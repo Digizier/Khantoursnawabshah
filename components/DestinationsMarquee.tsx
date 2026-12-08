@@ -9,14 +9,21 @@ import { DESTINATIONS } from "@/data/destinations";
 export default function DestinationsMarquee() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isInteracting, setIsInteracting] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const isPointerDown = useRef(false);
   const startX = useRef(0);
   const startScrollLeft = useRef(0);
   const hasDragged = useRef(false);
   const resumeTimer = useRef<NodeJS.Timeout | null>(null);
 
-  // Triple duplicated list for seamless continuous infinite loop
-  const duplicated = [...DESTINATIONS, ...DESTINATIONS, ...DESTINATIONS];
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  // Render 1x in static HTML for clean DOM/SEO, expand to 3x after hydration for seamless loop
+  const duplicated = isMounted
+    ? [...DESTINATIONS, ...DESTINATIONS, ...DESTINATIONS]
+    : DESTINATIONS;
 
   useEffect(() => {
     const el = containerRef.current;
@@ -101,11 +108,15 @@ export default function DestinationsMarquee() {
         className="flex gap-3 sm:gap-5 px-3 overflow-x-auto no-scrollbar cursor-grab active:cursor-grabbing touch-pan-x"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
-        {duplicated.map((dest, idx) => (
+        {duplicated.map((dest, idx) => {
+          const isClone = idx >= DESTINATIONS.length;
+          return (
           <Link
             key={`${dest.id}-${idx}`}
             href={`/destinations/${dest.slug}`}
             draggable={false}
+            aria-hidden={isClone || undefined}
+            tabIndex={isClone ? -1 : undefined}
             onClick={(e) => {
               if (hasDragged.current) {
                 e.preventDefault();
@@ -115,8 +126,9 @@ export default function DestinationsMarquee() {
           >
             <Image
               src={dest.image}
-              alt={dest.name}
+              alt={`${dest.name} tour from Nawabshah`}
               fill
+              loading="lazy"
               draggable={false}
               sizes="(max-width: 640px) 45vw, (max-width: 1024px) 224px, 288px"
               className="object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"
@@ -133,9 +145,15 @@ export default function DestinationsMarquee() {
 
             {/* Bottom Content */}
             <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-4 text-white pointer-events-none">
-              <h3 className="text-xs sm:text-base md:text-lg font-bold text-white group-hover:text-gold-200 transition-colors drop-shadow line-clamp-1">
-                {dest.name}
-              </h3>
+              {isClone ? (
+                <div className="text-xs sm:text-base md:text-lg font-bold text-white group-hover:text-gold-200 transition-colors drop-shadow line-clamp-1">
+                  {dest.name}
+                </div>
+              ) : (
+                <h3 className="text-xs sm:text-base md:text-lg font-bold text-white group-hover:text-gold-200 transition-colors drop-shadow line-clamp-1">
+                  {dest.name}
+                </h3>
+              )}
               <p className="text-[10px] sm:text-xs text-gray-300 line-clamp-1 mt-0.5 hidden sm:block">
                 {dest.tagline}
               </p>
@@ -145,7 +163,8 @@ export default function DestinationsMarquee() {
               </div>
             </div>
           </Link>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

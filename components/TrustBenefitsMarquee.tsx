@@ -39,13 +39,20 @@ const TRUST_BENEFITS = [
 export default function TrustBenefitsMarquee() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isInteracting, setIsInteracting] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const isPointerDown = useRef(false);
   const startX = useRef(0);
   const startScrollLeft = useRef(0);
   const resumeTimer = useRef<NodeJS.Timeout | null>(null);
 
-  // Triple duplicated list for seamless continuous infinite loop
-  const duplicated = [...TRUST_BENEFITS, ...TRUST_BENEFITS, ...TRUST_BENEFITS];
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  // Render 1x in static HTML for clean DOM/SEO, expand to 3x after hydration for seamless loop
+  const duplicated = isMounted
+    ? [...TRUST_BENEFITS, ...TRUST_BENEFITS, ...TRUST_BENEFITS]
+    : TRUST_BENEFITS;
 
   useEffect(() => {
     const el = containerRef.current;
@@ -120,17 +127,25 @@ export default function TrustBenefitsMarquee() {
       >
         {duplicated.map((item, idx) => {
           const Icon = item.icon;
+          const isClone = idx >= TRUST_BENEFITS.length;
           return (
             <div
               key={`${item.title}-${idx}`}
+              aria-hidden={isClone || undefined}
               className="w-[72vw] sm:w-[45vw] md:w-80 flex-shrink-0 bg-white p-4 sm:p-5 rounded-2xl border border-gray-200/90 shadow-subtle hover:border-gold-400/60 transition-all flex flex-col justify-start select-none"
             >
               <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center mb-3 flex-shrink-0 pointer-events-none">
                 <Icon className="w-5 h-5 text-forest-700" />
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-gray-900 mb-1.5 leading-snug pointer-events-none">
-                {item.title}
-              </h3>
+              {isClone ? (
+                <div className="text-sm sm:text-base font-bold text-gray-900 mb-1.5 leading-snug pointer-events-none">
+                  {item.title}
+                </div>
+              ) : (
+                <h3 className="text-sm sm:text-base font-bold text-gray-900 mb-1.5 leading-snug pointer-events-none">
+                  {item.title}
+                </h3>
+              )}
               <p className="text-xs text-gray-600 leading-relaxed pointer-events-none">
                 {item.desc}
               </p>

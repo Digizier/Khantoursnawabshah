@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import MobileBubbleDock from "@/components/MobileBubbleDock";
 import ScrollToTop from "@/components/ScrollToTop";
 import { UIProvider } from "@/context/UIContext";
+import { buildSiteGraphJsonLd, SITE_URL, SITE_NAME } from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -21,27 +22,37 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://khantoursnawabshah.xyz"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Khan Tours Nawabshah | Northern Pakistan Tour Operator",
+    default: "Khan Tours Nawabshah | Northern Pakistan Tours & Transport",
     template: "%s | Khan Tours Nawabshah",
   },
   description:
-    "Professional travel and tourism service based in Nawabshah, Sindh. Affordable family, group, and honeymoon tour packages to Hunza, Skardu, Naran Kaghan, Swat, and Azad Kashmir.",
+    "Trusted tour operator and travel agency in Nawabshah, Shaheed Benazirabad, Sindh. Family, group & honeymoon tours to Hunza, Skardu, Kashmir, Swat & Naran plus Coaster & car rentals.",
   keywords: [
     "Khan Tours Nawabshah",
-    "Tours from Nawabshah",
-    "Northern Pakistan tour packages",
     "Travel agency in Nawabshah",
+    "Tour operator in Nawabshah",
+    "Tours from Nawabshah",
+    "Northern Pakistan tour packages from Nawabshah",
+    "Tour agency near me Nawabshah",
+    "Rent a car Nawabshah",
+    "Coaster on rent Nawabshah",
+    "Hiace Grand Cabin Nawabshah",
     "Hunza tour from Nawabshah",
     "Skardu tour packages Sindh",
-    "Family tours Pakistan",
-    "Kashmir Neelum Valley tour",
+    "Azad Kashmir Neelum Valley tour Nawabshah",
+    "Swat Kalam tour from Nawabshah",
+    "Naran Kaghan tour from Nawabshah",
+    "Shaheed Benazirabad travel agency",
     "Mohammed Murad Khan tours",
   ],
-  authors: [{ name: "Khan Tours Nawabshah" }],
-  creator: "Khan Tours Nawabshah",
-  publisher: "Khan Tours Nawabshah",
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
   formatDetection: {
     email: false,
     address: false,
@@ -57,14 +68,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_PK",
-    url: "https://khantoursnawabshah.xyz",
-    siteName: "Khan Tours Nawabshah",
-    title: "Khan Tours Nawabshah | Explore The Nature With Us!",
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
+    title: "Khan Tours Nawabshah | Northern Pakistan Tours & Transport",
     description:
-      "Affordable family, group, and customized tour packages to Hunza, Skardu, Swat, Naran, and Azad Kashmir departing from Nawabshah, Sindh.",
+      "Affordable family, group, honeymoon, and customized tour packages to Hunza, Skardu, Swat, Naran, and Azad Kashmir departing from Nawabshah, Sindh.",
     images: [
       {
-        url: "/images/og-image.jpg",
+        url: `${SITE_URL}/images/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: "Khan Tours Nawabshah - Northern Pakistan Tours",
@@ -73,10 +84,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Khan Tours Nawabshah | Explore The Nature With Us!",
+    title: "Khan Tours Nawabshah | Northern Pakistan Tours & Transport",
     description:
-      "Affordable group & customized tours to Northern Pakistan from Nawabshah, Sindh.",
-    images: ["/images/og-image.jpg"],
+      "Family, group & custom tours to Northern Pakistan plus Coaster & 4x4 fleet rentals from Nawabshah, Sindh.",
+    images: [`${SITE_URL}/images/og-image.jpg`],
   },
   robots: {
     index: true,
@@ -254,39 +265,7 @@ export default function RootLayout({
   checkAccess();
 })();`;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "TravelAgency",
-    name: "Khan Tours Nawabshah",
-    image: "https://khantoursnawabshah.xyz/images/logo/khan-tours-nawabshah-logo.png",
-    url: "https://khantoursnawabshah.xyz",
-    telephone: "+923002870384",
-    email: "khantoursnawabshah@gmail.com",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Nawabshah",
-      addressRegion: "Sindh",
-      addressCountry: "PK",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: "26.2483",
-      longitude: "68.4096",
-    },
-    priceRange: "$$",
-    slogan: "Explore the Nature With Us!",
-    founder: {
-      "@type": "Person",
-      name: "Mohammed Murad Khan",
-    },
-    sameAs: [
-      "https://www.facebook.com/share/1FLwVYqaTP/",
-      "https://www.instagram.com/khantoursnawabshah",
-      "https://www.tiktok.com/@mohammed.murad.kh4",
-      "https://youtube.com/@mohammadmuradkhan6095",
-      "https://maps.app.goo.gl/zEqHLyuVoGfpGyUr7",
-    ],
-  };
+  const jsonLd = buildSiteGraphJsonLd();
 
   return (
     <html lang="en" className={inter.variable}>

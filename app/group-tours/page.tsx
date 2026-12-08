@@ -5,19 +5,50 @@ import { Metadata } from "next";
 import { Compass, Users, Car, ShieldCheck, MessageCircle, Phone } from "lucide-react";
 import { TOUR_PACKAGES } from "@/data/tours";
 import PackageCard from "@/components/PackageCard";
+import FaqSection from "@/components/FaqSection";
 import { generateWhatsAppLink, DISPLAY_WHATSAPP } from "@/lib/whatsapp";
+import { buildBreadcrumbJsonLd, buildPageMetadata, type FaqItem } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Group Tour Packages | Khan Tours Nawabshah",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Group & Corporate Tours from Nawabshah",
   description:
-    "Scheduled group tour departures for friends, students, and corporate teams from Nawabshah, Sindh to Hunza, Skardu, Kashmir, and Naran Kaghan.",
-};
+    "Group departures & corporate tours from Nawabshah, Sindh to Hunza, Skardu, Kashmir & Naran in AC Saloon Coasters and Grand Cabins.",
+  path: "/group-tours/",
+  keywords: [
+    "Group tours from Nawabshah",
+    "University batch tour Nawabshah",
+    "Corporate tours Sindh Northern Pakistan",
+  ],
+  image: "/images/hero/banner-1.webp",
+  imageAlt: "Group and Corporate Tours from Nawabshah",
+});
+
+const GROUP_FAQS: FaqItem[] = [
+  {
+    question: "Can university batches or corporate teams book an entire Coaster from Nawabshah?",
+    answer:
+      "Yes. We arrange 18-29 seater AC Saloon Coasters and Hiace Grand Cabins directly from Nawabshah, QUEST/PUMHS/SBAU campuses, Sukkur, and Hyderabad with full tour management.",
+  },
+  {
+    question: "What group activities are included in Khan Tours departures?",
+    answer:
+      "Group itineraries include bonfire nights, guided lake hikes, 4x4 jeep excursions, comfortable hotel stays, and full route supervision.",
+  },
+];
 
 export default function GroupToursPage() {
   const groupTours = TOUR_PACKAGES.filter((p) => p.category === "group" || p.category === "customized");
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Group Tours", path: "/group-tours/" },
+  ]);
 
   return (
-    <div className="w-full bg-ivory-50 pb-16">
+    <div className="w-full bg-ivory-50 pb-4">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Hero */}
       <section className="relative py-14 sm:py-20 bg-forest-950 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-20">
@@ -51,7 +82,7 @@ export default function GroupToursPage() {
             <div className="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center font-bold">
               <Car className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-gray-900">Dedicated Fleet</h3>
+            <h2 className="text-base font-bold text-gray-900">Dedicated Fleet</h2>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
               Spacious AC Saloon Coasters and luxury Grand Cabins equipped with modern suspension and entertainment systems.
             </p>
@@ -61,7 +92,7 @@ export default function GroupToursPage() {
             <div className="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center font-bold">
               <Compass className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-gray-900">Exciting Group Itineraries</h3>
+            <h2 className="text-base font-bold text-gray-900">Exciting Group Itineraries</h2>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
               Bonfire nights, barbecue dinners, river rafting stops, and guided treks to world-famous alpine lakes.
             </p>
@@ -71,7 +102,7 @@ export default function GroupToursPage() {
             <div className="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center font-bold">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-gray-900">Corporate Invoicing</h3>
+            <h2 className="text-base font-bold text-gray-900">Corporate Invoicing</h2>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
               Formal tour agreements, verified tax invoices, and comprehensive corporate logistics support.
             </p>
@@ -118,6 +149,11 @@ export default function GroupToursPage() {
           </a>
         </div>
       </section>
+
+      <FaqSection
+        heading="Group & Batch Tour FAQs"
+        faqs={GROUP_FAQS}
+      />
     </div>
   );
 }

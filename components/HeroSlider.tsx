@@ -9,10 +9,10 @@ import { generateWhatsAppLink } from "@/lib/whatsapp";
 const SLIDES = [
   {
     image: "/images/hero/banner-1.webp",
-    headline: "Discover Pakistan's Natural Beauty",
-    tagline: "Explore Hunza, Passu Cones & Khunjerab Pass",
+    headline: "Northern Pakistan Tours & Travel from Nawabshah",
+    tagline: "Khan Tours Nawabshah • Hunza, Passu Cones & Khunjerab Pass",
     description:
-      "Journey from Nawabshah, Sindh to the world's most dramatic mountain highways, ancient forts, and turquoise lakes with Khan Tours.",
+      "Trusted tour operator in Nawabshah, Sindh offering family, group & honeymoon packages, AC Coasters, Grand Cabins, and 4x4 mountain transport across Pakistan.",
     ctaText: "Explore Hunza Packages",
     ctaLink: "/packages?category=all",
   },
@@ -86,10 +86,16 @@ export default function HeroSlider() {
                     <span>Khan Tours Nawabshah • Verified Travel Service</span>
                   </div>
 
-                  {/* Main Headline: min 24px on mobile */}
-                  <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
-                    {slide.headline}
-                  </h1>
+                  {/* Main Headline: strictly one H1 on slide 0; H2 on secondary slides */}
+                  {index === 0 ? (
+                    <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                      {slide.headline}
+                    </h1>
+                  ) : (
+                    <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                      {slide.headline}
+                    </h2>
+                  )}
 
                   {/* Tagline: min 16px on mobile */}
                   <p className="text-base sm:text-lg md:text-xl text-gold-200 font-semibold">

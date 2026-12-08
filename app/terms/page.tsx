@@ -2,15 +2,27 @@ import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck, ChevronRight } from "lucide-react";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions | Khan Tours Nawabshah",
-  description: "Terms and conditions for tour bookings with Khan Tours Nawabshah.",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms & Conditions",
+  description:
+    "Booking terms and conditions for Khan Tours Nawabshah covering deposits, CNIC requirements, and Northern Pakistan weather safety guidelines.",
+  path: "/terms/",
+});
 
 export default function TermsPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Terms & Conditions", path: "/terms/" },
+  ]);
+
   return (
     <div className="w-full bg-ivory-50 py-12 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex items-center gap-1.5 text-xs text-gray-500 mb-2">
           <Link href="/" className="hover:text-forest-800">Home</Link>
